@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 3: Functions and Storage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="navbar">
+            <a href="index.html" class="nav-link">Unit 1: Foundations</a>
+            <a href="unit2.html" class="nav-link">Unit 2: Control & Flow</a>
+            <a href="unit3.html" class="nav-link active">Unit 3: Functions</a>
+            <a href="unit4.html" class="nav-link">Unit 4: Arrays</a>
+        </div>
+        
+        <h1>Unit 3: Functions and Scope</h1>
+        <p class="subtitle">In this unit, we learn how to organize code into reusable blocks and how memory lifetime works.</p>
+        
+        <section style="animation-delay: 0.1s;">
+            <h2>1. The Ultimate Guide to Functions</h2>
+            <p>Imagine you run a restaurant. If you (the <code>main()</code> function) had to cook every meal, wash every dish, and seat every guest, you would crash! Instead, you hire a Chef, a Dishwasher, and a Host. In C, these helpers are called <strong>Functions</strong>.</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px;">
+                
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #bb9af7;">Part 1: The Blueprint (Declaration / Prototype)</h3>
+                    <p>C reads code from top to bottom. If you try to use a function before C knows it exists, it will panic! So, we put a <strong>Prototype</strong> at the very top of the file to say: <em>"Hey C, I have a machine called 'add'. It takes two integers, and gives back an integer."</em></p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid var(--card-border);"><code style="color: #a6accd;">// Return_Type  Function_Name( Parameters );
+int add(int a, int b);  // <-- Notice the semicolon! It's just a promise, no code yet.</code></pre>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #7aa2f7;">Part 2: The Machine Itself (Definition)</h3>
+                    <p>This is the actual code that does the work. You usually write this below your <code>main()</code> function. It has a header and a body <code>{}</code>.</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid var(--card-border);"><code style="color: #a6accd;">// 1. Return Type: What comes OUT of the machine (int, float, char, or void for nothing)
+// 2. Name: What we call the machine ('add')
+// 3. Parameters: What goes INTO the machine (int a, int b)
+int add(int a, int b) { 
+    int result = a + b; // The work being done
+    return result;      // The 'return' keyword shoots the answer back out!
+}</code></pre>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #4CAF50;">Part 3: Pushing the Button (The Call)</h3>
+                    <p>A function won't do anything until you call its name! You pass actual values (called <strong>Arguments</strong>) into it.</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid var(--card-border);"><code style="color: #a6accd;">int main() {
+    // We CALL the function 'add' and pass the ARGUMENTS 5 and 10.
+    // The function shoots back '15', which we catch in a box called 'total'.
+    int total = add(5, 10); 
+    
+    printf("The total is %d", total);
+    return 0;
+}</code></pre>
+                </div>
+
+                <div style="background: rgba(255, 152, 0, 0.1); border: 1px solid #ff9800; padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #ff9800;">The <code>void</code> Keyword (The Black Hole)</h3>
+                    <p>What if you want a function to just print "Hello" and not send any math answer back? You use <code>void</code>. A <code>void</code> function has <strong>no return value</strong>.</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid #ff9800;"><code style="color: #a6accd;">void sayHello() {
+    printf("Hello World!");
+    // No return statement needed!
+}</code></pre>
+                </div>
+                
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.2s;">
+            <h2>2. Parameter Passing: Value vs Reference</h2>
+            <p>When you pass a variable into a function, does the function get the <strong>real variable</strong> or just a <strong>photocopy</strong>?</p>
+            
+            <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                <div style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #ff5f56;">Call by Value (Photocopy)</h3>
+                    <p>The function gets a <strong>copy</strong>. Modifying it does NOT affect the original variable.</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid var(--card-border);"><code style="color: #a6accd;">void addTen(int x) {
+    x = x + 10; // Only changes the copy!
+}</code></pre>
+                </div>
+                <div style="flex: 1; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 20px; border-radius: 12px;">
+                    <h3 style="margin-top: 0; color: #4CAF50;">Call by Reference (Original)</h3>
+                    <p>The function gets the <strong>memory address</strong> (using pointers). Modifying it <strong>changes</strong> the original!</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid var(--card-border);"><code style="color: #a6accd;">void addTen(int *x) {
+    *x = *x + 10; // Changes original!
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.3s;">
+            <h2>3. Storage Classes and Scope</h2>
+            <p>Scope determines <strong>where</strong> a variable can be seen. Storage classes determine <strong>how long</strong> it lives.</p>
+            <ul>
+                <li><code>auto</code>: Normal local variables. They die when the function finishes.</li>
+                <li><code>static</code>: A local variable that <strong>remembers its value</strong> between function calls! It does not die.</li>
+                <li><code>global</code>: Declared outside all functions. Seen by everyone.</li>
+            </ul>
+        </section>
+
+        <section style="animation-delay: 0.4s;">
+            <h2>4. Recursion</h2>
+            <p>A function that calls itself! It behaves like a loop, but <strong>must</strong> have a Base Case (an exit condition) or else it will cause a Stack Overflow crash.</p>
+<pre style="background: #0b0f19; padding: 15px; border-radius: 8px; border: 1px solid #7aa2f7; margin-bottom: 30px;"><code style="color: #a6accd;">int factorial(int n) {
+    if (n == 1) return 1; // BASE CASE: Stop here!
+    return n * factorial(n - 1); // Call itself
+}</code></pre>
+            
+            <h3>Interactive: The Recursion Russian Doll</h3>
+            <p>Watch how <code>factorial(4)</code> breaks the problem into smaller and smaller nested boxes (the Call Stack), until it hits the base case and bubbles back up!</p>
+            <div class="animation-container" style="display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.2);">
+                <button class="anim-button" onclick="playRecursionAnim()" id="btn-recursion" style="padding: 10px 30px; font-size: 1.1em;">Run factorial(4)</button>
+                <div id="recursion-container" style="margin-top: 20px; min-height: 300px; width: 100%; display: flex; justify-content: center; align-items: center; border-radius: 12px; padding: 20px; overflow: hidden;">
+                    <!-- Nested boxes go here -->
+                    <span style="color: var(--text-muted);">Awaiting execution...</span>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.5s;">
+            <h2>5. Practice Challenges</h2>
+            <p>Test your knowledge! Look at the broken code, then write the fixed version in your editor below.</p>
+            
+            <div class="challenge-header" style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                <button onclick="prevChallenge()" class="anim-button" style="padding: 8px 15px;">&larr; Prev</button>
+                <h3 id="challenge-title" style="margin: 0;">Challenge 1</h3>
+                <button onclick="nextChallenge()" class="anim-button" style="padding: 8px 15px;">Next &rarr;</button>
+            </div>
+
+            <div id="challenge-container" style="transition: all 0.3s ease; opacity: 1; transform: translateY(0);">
+                <p id="challenge-desc" style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; border-left: 4px solid var(--accent-primary); padding: 15px 15px 15px 20px; background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);"></p>
+                
+                <div class="compiler-container" style="margin-top: 10px; padding-bottom: 10px;">
+                    <div class="console-header" style="margin-bottom: 10px; background: transparent; border: none; color: #ff5f56; padding: 0;">Broken Code (Read Only)</div>
+                    <textarea id="challenge-readonly" readonly spellcheck="false" style="background: rgba(255,0,0,0.05); border-color: rgba(255,0,0,0.2); height: 150px;"></textarea>
+                </div>
+
+                <div class="compiler-container">
+                    <div class="console-header" style="margin-bottom: 10px; background: transparent; border: none; color: #4CAF50; padding: 0;">Your Solution Editor</div>
+                    <textarea id="challenge-editor" spellcheck="false" style="height: 150px;"></textarea>
+                    <button class="anim-button" id="challenge-run-btn" onclick="executeChallenge()" style="margin-top: 15px; width: 100%;">
+                        ▶ Run Solution
+                    </button>
+                    <div class="console-wrapper">
+                        <div class="console-header">Output</div>
+                        <pre id="challenge-output">Ready to execute.</pre>
+                    </div>
+                    <div id="hint-box" style="display: none;">
+                        <strong>💡 AI Hint:</strong> <span id="hint-text"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.6s;">
+            <h2>6. Live C Compiler</h2>
+            <p>Experiment with functions, variables, and recursion.</p>
+            
+            <div class="compiler-container">
+                <textarea id="code-editor" spellcheck="false">
+#include <stdio.h>
+
+void sayHello(char name[]) {
+    printf("Hello, %s!\n", name);
+}
+
+int main() {
+    sayHello("Student");
+    return 0;
+}
+                </textarea>
+                <button class="anim-button" id="run-btn" onclick="executeCCode()" style="margin-top: 15px; width: 100%;">
+                    ▶ Run Code
+                </button>
+                <div class="console-wrapper">
+                    <div class="console-header">Console Output</div>
+                    <pre id="console-output">Ready to execute.</pre>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Sidebar for AI Chat -->
+    <div id="sidebar">
+        <div id="chat-header">Unit 3 AI Assistant</div>
+        <div id="chat-history">
+            <!-- Messages go here -->
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about functions or recursion...">
+            <button id="chat-send">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 1: The Foundations of C</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/clike/clike.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="navbar">
+            <a href="index.html" class="nav-link active">Unit 1: Foundations</a>
+            <a href="unit2.html" class="nav-link">Unit 2: Control & Flow</a>
+            <a href="unit3.html" class="nav-link">Unit 3: Functions</a>
+            <a href="unit4.html" class="nav-link">Unit 4: Arrays</a>
+        </div>
+        
+        <h1>Unit 1: The Foundations of C</h1>
+        <p class="subtitle">Welcome to your first step in learning C! This unit covers the basic building blocks of any C program.</p>
+        
+        <section style="animation-delay: 0.1s;">
+            <h2>1. Variables and Data Types</h2>
+            <p>A variable is like a box in the computer's memory where you can store data. Different types of data need different types of boxes.</p>
+            <ul>
+                <li><code>int</code>: Whole numbers (e.g., 10, -25)</li>
+                <li><code>float</code>: Decimals (e.g., 3.14)</li>
+                <li><code>char</code>: Single characters (e.g., 'A')</li>
+            </ul>
+
+            <h3>Interactive: Memory Box</h3>
+            <div class="animation-container">
+                <button class="anim-button" onclick="playMemoryAnim()">Run: int myAge = 25;</button>
+                <div class="memory-row">
+                    <div class="memory-box" id="anim-box">
+                        <span class="value-drop" id="anim-val">25</span>
+                        <div class="memory-label">myAge (int)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.2s;">
+            <h2>2. Operators & Precedence (PEMDAS)</h2>
+            <p>Operators tell the computer to do math. Just like in real math, C follows <strong>Operator Precedence (PEMDAS)</strong>. Multiplication (<code>*</code>) and Division (<code>/</code>) happen before Addition (<code>+</code>) and Subtraction (<code>-</code>).</p>
+            
+            <h3>Interactive: The PEMDAS Machine</h3>
+            <p>Enter three numbers and watch how the machine decides which operation to do first!</p>
+            
+            <div class="math-machine">
+                <div class="machine-inputs">
+                    <input type="number" id="p_num1" value="5" class="machine-input">
+                    <select id="p_op1" class="machine-select">
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*">×</option>
+                        <option value="/">÷</option>
+                    </select>
+                    <input type="number" id="p_num2" value="3" class="machine-input">
+                    <select id="p_op2" class="machine-select">
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                        <option value="*" selected>×</option>
+                        <option value="/">÷</option>
+                    </select>
+                    <input type="number" id="p_num3" value="2" class="machine-input">
+                </div>
+                
+                <div class="machine-core" style="flex-direction: column;">
+                    <div style="display:flex; gap: 20px;">
+                        <div class="gear" id="p_gear1">⚙️</div>
+                        <div class="gear" id="p_gear2">⚙️</div>
+                    </div>
+                    <div id="pemdas-steps" style="color: #bb9af7; font-weight: bold; margin: 10px 0; min-height: 40px; text-align: center;"></div>
+                    <div class="result-box" id="p_machine-result">?</div>
+                </div>
+                
+                <button class="anim-button" onclick="runPemdasMachine()">Pull the Lever!</button>
+            </div>
+
+            <h3 style="margin-top: 40px;">The Logic Behind It (C Code):</h3>
+<pre><code>// Example of Operator Precedence
+int a = 5, b = 3, c = 2;
+int result;
+
+// C evaluates multiplication (*) before addition (+)
+result = a + b * c; 
+
+// Step 1: b * c -> 3 * 2 = 6
+// Step 2: a + 6 -> 5 + 6 = 11
+
+printf("Result is: %d", result); // Prints 11</code></pre>
+        </section>
+
+        <section style="animation-delay: 0.3s;">
+            <h2>3. Live C Compiler</h2>
+            <p>Try writing your own C code! You can edit the code below and hit <strong>Run Code</strong> to compile and execute it right here in the browser.</p>
+            
+            <div class="compiler-container">
+                <textarea id="code-editor" spellcheck="false">
+#include <stdio.h>
+
+int main() {
+    int age = 25;
+    int a = 5;
+    int b = 3;
+    
+    printf("I am %d years old!\n", age);
+    printf("5 + 3 is %d\n", a + b);
+    
+    return 0;
+}
+                </textarea>
+                <button class="anim-button" id="run-btn" onclick="executeCCode()" style="margin-top: 15px; width: 100%;">
+                    ▶ Run Code
+                </button>
+                <div class="console-wrapper">
+                    <div class="console-header">Console Output</div>
+                    <pre id="console-output">Ready to execute.</pre>
+                </div>
+            </div>
+        </section>
+
+        <section style="animation-delay: 0.4s;">
+            <h2>4. Practice Challenges</h2>
+            <p>Test your knowledge! Look at the broken code, then write the fixed version in your editor below.</p>
+            
+            <div class="challenge-header" style="display: flex; justify-content: space-between; align-items: center; margin: 20px 0;">
+                <button onclick="prevChallenge()" class="anim-button" style="padding: 8px 15px;">&larr; Prev</button>
+                <h3 id="challenge-title" style="margin: 0;">Challenge 1</h3>
+                <button onclick="nextChallenge()" class="anim-button" style="padding: 8px 15px;">Next &rarr;</button>
+            </div>
+
+            <div id="challenge-container" style="transition: all 0.3s ease; opacity: 1; transform: translateY(0);">
+                <p id="challenge-desc" style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; border-left: 4px solid var(--accent-primary); padding: 15px 15px 15px 20px; background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0; box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);"></p>
+                
+                <!-- Uneditable Box -->
+                <div class="compiler-container" style="margin-top: 10px; padding-bottom: 10px;">
+                    <div class="console-header" style="margin-bottom: 10px; background: transparent; border: none; color: #ff5f56; padding: 0;">Broken Code (Read Only)</div>
+                    <textarea id="challenge-readonly" readonly spellcheck="false" style="background: rgba(255,0,0,0.05); border-color: rgba(255,0,0,0.2); height: 150px;"></textarea>
+                </div>
+
+                <!-- Editable Box -->
+                <div class="compiler-container">
+                    <div class="console-header" style="margin-bottom: 10px; background: transparent; border: none; color: #4CAF50; padding: 0;">Your Solution Editor</div>
+                    <textarea id="challenge-editor" spellcheck="false" style="height: 150px;"></textarea>
+                    <button class="anim-button" id="challenge-run-btn" onclick="executeChallenge()" style="margin-top: 15px; width: 100%;">
+                        ▶ Run Solution
+                    </button>
+                    <div class="console-wrapper">
+                        <div class="console-header">Output</div>
+                        <pre id="challenge-output">Ready to execute.</pre>
+                    </div>
+                    <div id="hint-box" style="display: none;">
+                        <strong>💡 AI Hint:</strong> <span id="hint-text"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Sidebar for AI Chat -->
+    <div id="sidebar">
+        <div id="chat-header">Unit 1 AI Assistant</div>
+        <div id="chat-history">
+            <!-- Messages go here -->
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about Unit 1...">
+            <button id="chat-send">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
